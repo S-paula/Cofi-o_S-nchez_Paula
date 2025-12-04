@@ -1,42 +1,29 @@
 <?php
-// conexión a la base de datos 
-require_once('db.php');
 
-// Verifica si existe "id"
-if(isset($_GET['id'])){
-    // Almacena el valor"id" en la variable $id
-    $id = $_GET['id'];
+require_once("./config/db.php");
+
+if(isset($_GET["id"])){
+    $id = $_GET["id"];
 }
 
-// seleccionar libro de la base de datos db con tabla: books
-$query = "SELECT * FROM books WHERE id = :id";
-// Prepara la consulta 
-$stmt = $db->prepare($query);
-$stmt->bindParam(':id', $id);
-// Ejecuta la consulta preparada
-$stmt->execute();
-// Obtiene el resultado
-$libro = $stmt->fetch(PDO::FETCH_ASSOC);
+$query = 'SELECT * FROM books WHERE ID = :id';
+$consulta = $conn -> prepare($query);
+$consulta-> bindParam(":id", $id);
+$consulta-> execute();
+$libro = $consulta->fetch(PDO::FETCH_ASSOC);
 
-// Verifica si existe un parámetro "action" en la URL y si su valor es "delete"
-if(isset($_GET['action']) && $_GET['action'] == 'delete'){
-    // Consulta SQL para eliminar el libro 
-    $query = "DELETE FROM books WHERE id = :id";
-    $stmt = $db->prepare($query);
-    $stmt->bindParam(':id', $id);
+if (isset($_GET["action"]) && $_GET["action"] == "delete"){
+    $query = 'DELETE FROM books WHERE id = :id';
+    $consulta = $conn-> prepare($query);
+    $consulta-> bindParam(":id", $id);
 
-    // Ejecuta la consulta preparada
-    if($stmt->execute()){
-        // Verifica si se eliminó algún registro
-        if($stmt->rowCount() > 0){
+    if($consulta->execute()){
+        if($consulta->rowCount()>0){
             header("location: index.php");
-            exit();
         }
-    }else{
-        // Muestra un mensaje de error si la ejecución falla
-        echo "Error al eliminar el libro";
     }
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -60,8 +47,8 @@ if(isset($_GET['action']) && $_GET['action'] == 'delete'){
     <!-- Enlace para cancelar la acción -->
     <p><a href="./index.php">Cancelar</a></p>
     <!-- Enlace para confirmar la eliminación del libro -->
-    <p><a href="./delete.php?id= <?= $id ?>&action=delete">Borrar</a></p>
-    ?>
+    <p><a href="./delete_book.php?id= <?= $id ?>&action=delete">Borrar</a></p>
+    
 </body>
 
 </html>

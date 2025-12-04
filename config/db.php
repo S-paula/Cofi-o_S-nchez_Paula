@@ -1,6 +1,6 @@
 <?php
 $host = 'localhost';
-$dbname = 'db';
+$dbname = 'dwes_t3_library_manager';
 $username = 'root';
 $password = '';
 
