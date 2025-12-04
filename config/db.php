@@ -1,6 +1,6 @@
 <?php
 $host = 'localhost';
-$dbname = 'dwes_t3_library_manager';
+$dbname = 'dwes_t3_library_manager'; //error que me daba la base de datos con los php
 $username = 'root';
 $password = '';
 
